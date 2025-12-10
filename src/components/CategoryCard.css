@@ -1,0 +1,30 @@
+/* src/components/CategoryCard.css */
+
+.category-link {
+  text-decoration: none; /* Remove underline from the link */
+  color: inherit;
+  display: block; /* Ensure the link takes up the whole card area */
+}
+
+/* Ensure the card itself maintains its style */
+.category-card {
+  /* ... existing styles for padding, background, etc. ... */
+  height: 100%; 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.explore-link-arrow {
+  display: block;
+  margin-top: 15px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent-teal);
+  transition: color 0.2s;
+}
+
+/* Change link color on hover for feedback */
+.category-card:hover .explore-link-arrow {
+  color: var(--color-text-primary);
+}

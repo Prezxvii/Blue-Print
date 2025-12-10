@@ -1,0 +1,120 @@
+/* src/components/onboarding/Onboarding.css */
+
+.onboarding-flow-wrapper {
+  /* Ensures the flow is visible below the header */
+  padding-top: 100px; 
+  min-height: 80vh; 
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Start from the top, not center vertically */
+}
+
+.onboarding-centered-container {
+  max-width: 650px; /* Constrain the width for focus */
+  width: 100%;
+  margin-bottom: 80px;
+}
+
+.onboarding-step {
+  /* Inherits .glossy-card */
+  padding: calc(6 * var(--spacing-unit));
+  text-align: center;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* --- Step Indicator and Title --- */
+.step-indicator {
+  font-size: 0.9rem;
+  color: var(--color-accent-teal);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-unit);
+}
+
+.step-title {
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: calc(4 * var(--spacing-unit));
+}
+
+/* --- Navigation --- */
+.step-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(4 * var(--spacing-unit));
+}
+
+.nav-btn {
+  min-width: 150px;
+}
+
+.back-btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Ensure content takes up available space */
+.step-content {
+  flex-grow: 1; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+/* --- Input Component Specific Styles --- */
+
+/* New button style for cleaner selection options */
+.btn-tertiary {
+  background-color: var(--color-background-primary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-light);
+  padding: 12px 20px;
+  border-radius: var(--border-radius-medium);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.btn-tertiary:hover {
+  border-color: var(--color-accent-teal);
+  background-color: #f7f7f7;
+}
+
+/* Style for the currently selected option */
+.aspiration-btn.selected {
+  background-color: var(--color-accent-teal);
+  color: var(--color-glossy-white);
+  border-color: var(--color-accent-teal);
+  font-weight: var(--font-weight-medium);
+  box-shadow: 0 4px 10px rgba(0, 206, 209, 0.2); 
+}
+
+.aspiration-btn.selected:hover {
+  background-color: var(--color-accent-teal);
+  color: var(--color-glossy-white);
+  border-color: var(--color-accent-teal);
+}
+
+.aspiration-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Two columns for desktop */
+  gap: calc(2 * var(--spacing-unit));
+}
+
+.input-prompt {
+  font-size: 1.1rem;
+  margin-bottom: calc(4 * var(--spacing-unit));
+  color: var(--color-text-primary);
+  opacity: 0.9;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 600px) {
+  .aspiration-options-grid {
+      grid-template-columns: 1fr; /* Stack vertically on mobile */
+  }
+}

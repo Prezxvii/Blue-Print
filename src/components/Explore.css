@@ -1,0 +1,68 @@
+/* src/components/Explore.css */
+
+.explore-page {
+  /* Offset fixed header */
+  padding-top: 100px; 
+  min-height: 80vh;
+}
+
+.explore-header {
+  text-align: center;
+  margin-bottom: calc(4 * var(--spacing-unit));
+}
+
+.explore-subtext {
+  font-size: 1.1rem;
+  color: var(--color-text-primary);
+  opacity: 0.8;
+}
+
+.explore-search-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: calc(6 * var(--spacing-unit));
+}
+
+/* --- Denser Grid for Explore Page --- */
+.explore-categories-grid {
+  display: grid;
+  /* Four columns for a denser, directory-style layout */
+  grid-template-columns: repeat(4, 1fr); 
+  gap: calc(3 * var(--spacing-unit)); 
+  padding-bottom: 80px;
+}
+
+.explore-categories-grid .category-card {
+  min-height: auto; /* Allow height to adjust */
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px;
+  font-size: 1.1rem;
+  color: var(--color-text-primary);
+  opacity: 0.7;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1200px) {
+  .explore-categories-grid {
+      /* Three columns on larger tablets/laptops */
+      grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .explore-categories-grid {
+      /* Two columns on smaller tablets/mobile */
+      grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .explore-categories-grid {
+      /* Stack vertically on small mobile */
+      grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,63 @@
+/* src/components/Footer.css */
+
+.site-footer {
+  padding: 60px 0 20px;
+  border-top: 1px solid var(--color-border-subtle, #e0e0e0);
+  background-color: var(--color-background-secondary, #f8f8f8);
+  color: var(--color-text-dark, #333);
+  margin-top: 80px; /* Space between the last section and the footer */
+}
+
+.footer-content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr); /* Brand takes 2 columns, 3 link sections take 1 */
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--color-border-light, #eee);
+}
+
+.footer-brand h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: var(--color-primary, #3ae4e1); /* Use your primary brand color */
+}
+
+.footer-section h4 {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  color: var(--color-text-heading, #111);
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section li {
+  margin-bottom: 10px;
+}
+
+.footer-section a {
+  text-decoration: none;
+  color: var(--color-text-dark, #333);
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.footer-section a:hover {
+  color: var(--color-primary, #00f2ff);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  font-size: 0.8rem;
+  color: var(--color-text-subtle, #666);
+}

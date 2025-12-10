@@ -1,0 +1,177 @@
+/* src/components/Resources.css */
+
+/* --- Page Layout --- */
+.resources-page {
+  padding-top: 100px; /* Offset fixed header */
+  min-height: 80vh; 
+}
+
+.resources-header {
+  text-align: center;
+  margin-bottom: calc(4 * var(--spacing-unit));
+}
+
+.resources-subtext {
+  font-size: 1.1rem;
+  color: var(--color-text-primary);
+  opacity: 0.8;
+}
+
+/* --- Search Bar Styling (Capsule Design) --- */
+.search-bar-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: calc(4 * var(--spacing-unit));
+}
+
+.search-bar-form {
+  width: 100%;
+  max-width: 650px;
+}
+
+.search-bar-wrapper {
+  /* Inherits .glossy-card for soft background/shadow */
+  display: flex;
+  align-items: center;
+  padding: 10px; 
+  border-radius: 50px; /* Creates the capsule shape */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Lighter shadow for search bar */
+}
+
+.search-input {
+  flex-grow: 1;
+  border: none;
+  padding: 10px 15px;
+  font-size: 1rem;
+  background: none;
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--color-text-primary);
+  opacity: 0.5;
+}
+
+/* --- UPDATED SILVER SEARCH BUTTON STYLES --- */
+.search-button {
+  /* Changed background to a light silver/gray color */
+  background-color: var(--color-background-secondary-light); 
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  /* Adding a subtle box-shadow for depth */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); 
+}
+
+.search-button:hover {
+  /* Slightly darker on hover for feedback */
+  background-color: #d1d1d1; 
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  /* Changed color to a dark gray/black for high visibility on the light silver background */
+  color: var(--color-text-primary); 
+  stroke-width: 2.5; 
+}
+/* ------------------------------------------- */
+
+/* --- Resource Card Grid --- */
+.resource-results-count {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  margin-bottom: calc(3 * var(--spacing-unit));
+}
+
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(3 * var(--spacing-unit));
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.resource-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.resource-card {
+  /* Inherits .glossy-card */
+  padding: calc(4 * var(--spacing-unit));
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resource-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: calc(2 * var(--spacing-unit));
+}
+
+.resource-type-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  margin-right: 10px;
+}
+
+.resource-type-label {
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  opacity: 0.7;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  margin-bottom: var(--spacing-unit);
+}
+
+.card-description {
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  opacity: 0.8;
+  margin-bottom: calc(2 * var(--spacing-unit));
+}
+
+.resource-duration {
+  font-size: 0.9rem;
+  color: var(--color-accent-teal);
+  font-weight: var(--font-weight-medium);
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px;
+  font-size: 1.1rem;
+  color: var(--color-text-primary);
+  opacity: 0.7;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .resources-grid {
+      grid-template-columns: 1fr;
+  }
+}

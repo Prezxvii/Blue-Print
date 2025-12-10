@@ -1,0 +1,83 @@
+/* src/components/HowItWorks.css */
+
+/* --- Main Steps Container Layout --- */
+.steps-container {
+  display: grid;
+  /* Create three equal columns for desktop */
+  grid-template-columns: repeat(3, 1fr); 
+  gap: calc(4 * var(--spacing-unit)); 
+  margin-top: calc(8 * var(--spacing-unit));
+}
+
+/* --- Individual Step Card Styling (using global glossy-card) --- */
+.how-it-works-step {
+  text-align: center;
+  /* Override default glossy-card padding for better step visual */
+  padding: calc(5 * var(--spacing-unit)) calc(3 * var(--spacing-unit)); 
+  position: relative;
+}
+
+.step-number-badge {
+    position: absolute;
+    top: -15px; /* Position slightly above the card */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-accent-teal);
+    color: var(--color-background-primary);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: var(--font-weight-bold);
+    box-shadow: 0 2px 8px rgba(0, 206, 209, 0.4);
+}
+
+.step-icon-wrapper {
+  margin-bottom: calc(2 * var(--spacing-unit));
+  /* Ensure consistent sizing for the SVG container */
+  height: 48px; 
+  display: inline-block;
+}
+
+.step-icon {
+  /* Style the SVG itself */
+  width: 48px; /* Standard size */
+  height: 48px;
+  color: var(--color-accent-teal); /* Apply the teal color to the SVG stroke */
+  transition: transform 0.3s ease;
+}
+
+.how-it-works-step:hover .step-icon {
+    transform: scale(1.1); /* Subtle hover effect on the icon */
+}
+
+.step-title {
+  font-size: 1.4rem;
+  margin-bottom: var(--spacing-unit);
+}
+
+.step-description {
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  opacity: 0.8;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+  /* Switch to two columns on tablets */
+  .steps-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(3 * var(--spacing-unit));
+  }
+}
+
+@media (max-width: 600px) {
+  /* Stack vertically on mobile */
+  .steps-container {
+    grid-template-columns: 1fr;
+    gap: calc(3 * var(--spacing-unit));
+  }
+}

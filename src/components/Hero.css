@@ -1,0 +1,138 @@
+/* src/components/Hero.css */
+
+/* =======================================
+ * 1. HERO SECTION LAYOUT
+ * ======================================= */
+ .hero-section {
+  /* Layout: Full height of the viewport minus the header (80px) */
+  min-height: calc(100vh - 80px); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  
+  /* Fixes the gap created by the fixed header */
+  margin-top: -80px; 
+  
+  /* --- VIDEO BACKGROUND STYLES --- */
+  position: relative; 
+  overflow: hidden;
+}
+
+/* Ensure the text content is above the overlay and video */
+.hero-content {
+  /* Constrain width for optimal readability */
+  max-width: 900px; 
+  padding: 40px 20px;
+  position: relative; /* Must be relative to sit above the video/overlay */
+  z-index: 3; /* Place above the overlay (z-index 2) */
+}
+
+/* =======================================
+* 2. VIDEO BACKGROUND AND OVERLAY
+* ======================================= */
+
+.hero-video-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* Ensure the video covers the entire container */
+  min-width: 100%;
+  min-height: 100%;
+  /* Center the video within the section */
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  z-index: 1; /* Place below the content and overlay */
+  object-fit: cover; /* Ensures video scales without stretching */
+}
+
+/* Add a LIGHT/TRANSPARENT overlay on top of the video */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* CHANGE: Semi-transparent white overlay for a lighter, transparent look */
+  background: rgba(255, 255, 255, 0.5); 
+  z-index: 2; /* Place between video (1) and content (3) */
+}
+
+/* =======================================
+* 3. TYPOGRAPHY AND STYLING
+* ======================================= */
+
+.hero-headline {
+  /* Large, impactful headline */
+  font-size: 4rem; 
+  /* Use lighter weight for an elegant, modern, high-end feel */
+  font-weight: var(--font-weight-light); 
+  margin-bottom: 24px;
+  line-height: 1.1;
+  /* CHANGE: Ensure text is DARK against the light overlay */
+  color: var(--color-text-primary); 
+  /* CHANGE: Remove text shadow as background is now light/transparent */
+  text-shadow: none; 
+}
+
+.hero-headline strong {
+  /* Highlight the key selling point */
+  font-weight: var(--font-weight-bold); 
+  color: var(--color-accent-teal); /* Use teal accent for emphasis */
+}
+
+.hero-subtext {
+  font-size: 1.35rem;
+  /* CHANGE: Ensure text is DARK against the light overlay */
+  color: var(--color-text-primary); 
+  margin-bottom: 50px;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: var(--font-weight-light);
+  /* CHANGE: Remove text shadow as background is now light/transparent */
+  text-shadow: none; 
+}
+
+.hero-cta {
+  /* Inherits styles from .btn-primary (Teal) in global.css */
+  font-size: 1.15rem;
+  padding: 14px 45px;
+  /* Add a subtle lift to the primary CTA */
+  box-shadow: 0 4px 10px rgba(0, 206, 209, 0.2); 
+}
+
+/* =======================================
+* 4. RESPONSIVE ADJUSTMENTS
+* ======================================= */
+
+@media (max-width: 1024px) {
+  .hero-headline {
+      font-size: 3.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-headline {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+  }
+  
+  .hero-subtext {
+      font-size: 1.15rem;
+      margin-bottom: 30px;
+  }
+  
+  .hero-section {
+      min-height: 60vh; /* Reduce height on mobile */
+      padding-top: 100px; 
+  }
+  
+  .hero-cta {
+      font-size: 1rem;
+      padding: 10px 30px;
+  }
+}

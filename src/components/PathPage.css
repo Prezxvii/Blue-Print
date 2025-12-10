@@ -1,0 +1,121 @@
+/* src/components/PathPage.css (FINAL CONSOLIDATED VERSION) */
+
+/* =======================================
+ * 1. PAGE LAYOUT & HERO
+ * ======================================= */
+ .path-page {
+  /* Offset fixed header */
+  padding-top: 100px;
+  min-height: 80vh;
+}
+
+.path-header {
+  /* This ensures all text content within the header is centered */
+  text-align: center; 
+  margin-bottom: calc(6 * var(--spacing-unit));
+}
+
+.path-heading {
+  font-size: 2.5rem;
+  color: var(--color-accent-teal);
+  margin-bottom: var(--spacing-unit);
+  font-weight: var(--font-weight-bold);
+  /* Ensuring it doesn't override the centering from the header */
+}
+
+.path-subtext {
+  font-size: 1.2rem;
+  color: var(--color-text-primary);
+  opacity: 0.9;
+  max-width: 800px;
+  /* Auto margins center the block element itself */
+  margin: 0 auto; 
+  /* SPACING FIX */
+  margin-bottom: calc(4 * var(--spacing-unit)); 
+}
+
+.path-actions {
+  /* SPACING FIX */
+  margin-top: calc(3 * var(--spacing-unit)); 
+  /* Inherits text-align: center from .path-header to center the button */
+}
+
+/* =======================================
+ * 2. TAB NAVIGATION
+ * ======================================= */
+.path-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: calc(6 * var(--spacing-unit)) 0;
+    border-bottom: 2px solid var(--color-border-medium);
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 15px 0;
+    font-size: 1.1rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    border-bottom: 4px solid transparent;
+    transition: color 0.2s, border-bottom-color 0.2s;
+    margin-bottom: -2px;
+}
+
+.tab-button:hover {
+    color: var(--color-text-primary);
+}
+
+.tab-button.active {
+    color: var(--color-accent-teal);
+    border-bottom-color: var(--color-accent-teal);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* =======================================
+ * 3. CONTENT DISPLAY & GRID
+ * ======================================= */
+.path-content-area {
+    margin-top: calc(4 * var(--spacing-unit));
+}
+
+.resources-heading {
+  font-size: 1.6rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: calc(4 * var(--spacing-unit));
+  border-bottom: 2px solid var(--color-border-light);
+  padding-bottom: 15px;
+}
+
+.path-resources-container {
+  max-width: 1000px;
+}
+
+/* Resources grid styling */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(3 * var(--spacing-unit));
+  padding-bottom: 80px;
+}
+
+.no-resources {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px;
+  font-size: 1.1rem;
+  color: var(--color-text-primary);
+  opacity: 0.7;
+  background-color: var(--color-background-secondary);
+  border-radius: var(--border-radius-medium);
+}
+
+/* Responsive adjustments for the grid */
+@media (max-width: 768px) {
+  .resources-grid {
+      grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,79 @@
+/* src/components/Categories.css */
+
+/* --- General Section Styling --- */
+.section-subtext {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--color-text-primary);
+  margin-bottom: 50px;
+  opacity: 0.8;
+}
+
+/* --- Grid Layout --- */
+.categories-grid {
+  display: grid;
+  /* Create three equal columns for desktop */
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(4 * var(--spacing-unit));
+  margin: 0 auto;
+}
+
+/* --- Category Card Styling --- */
+.category-link {
+  text-decoration: none;
+  color: inherit;
+  display: block; /* Ensures the link covers the whole card */
+}
+
+.category-card {
+  /* Inherits .glossy-card and .section-padding styles */
+  height: 100%; /* Ensures all cards in a row have the same height */
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px); /* Subtle lift on hover */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon-wrapper {
+  margin-bottom: calc(2 * var(--spacing-unit));
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  display: block; /* Ensures the icon is on its own line */
+}
+
+.card-title {
+  font-size: 1.25rem;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-unit);
+}
+
+.card-description {
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  opacity: 0.7;
+}
+
+/* --- Footer CTA --- */
+.categories-footer {
+  text-align: center;
+  margin-top: calc(8 * var(--spacing-unit));
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+  .categories-grid {
+      grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .categories-grid {
+      grid-template-columns: 1fr;
+  }
+}

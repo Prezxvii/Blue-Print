@@ -1,0 +1,98 @@
+.results-page {
+  padding-top: 100px;
+  min-height: 80vh;
+  background-color: var(--color-background-secondary);
+}
+
+.results-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.results-subtext {
+  font-size: 1.1rem;
+  color: var(--color-text-primary);
+  opacity: 0.85;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Roadmap Grid */
+.roadmap-title {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent-teal);
+  margin-bottom: 30px;
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.roadmap-card {
+  padding: 20px;
+  border-radius: 12px;
+  background-color: var(--color-background-primary);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  position: relative;
+}
+
+.roadmap-card h4 {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  color: var(--color-text-primary);
+  font-size: 1.25rem;
+}
+
+.roadmap-card p {
+  font-size: 1rem;
+  opacity: 0.85;
+  margin-bottom: 12px;
+}
+
+.duration-tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--color-accent-teal);
+  background-color: rgba(0, 206, 209, 0.1);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-weight: var(--font-weight-medium);
+}
+
+.step-number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: var(--color-accent-teal);
+  color: white;
+  font-size: 0.9rem;
+  border-radius: 50%;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Final CTA */
+.results-cta-wrapper {
+  text-align: center;
+  margin-top: 50px;
+  padding: 20px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.results-cta-wrapper p {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+}

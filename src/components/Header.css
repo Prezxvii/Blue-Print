@@ -1,0 +1,136 @@
+/* src/components/Header.css (Updated for Image Logo) */
+
+/* =======================================
+ * 1. HEADER CONTAINER
+ * ======================================= */
+ .header-container {
+  /* Positioning and Layout */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  
+  /* Appearance */
+  background-color: var(--color-glossy-white); 
+  border-bottom: 1px solid var(--color-border-light);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.03); 
+  
+  /* Flex Layout: Logo (Left) | Nav (Center) | Actions (Right) */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(2 * var(--spacing-unit)) calc(4 * var(--spacing-unit)); 
+}
+
+/* =======================================
+* 2. LOGO STYLING (UPDATED FOR IMAGE)
+* ======================================= */
+
+.header-logo {
+  /* Ensure the logo area is consistent */
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.header-logo a {
+  text-decoration: none;
+  /* Removed text-based styling */
+}
+
+.app-logo-image {
+  /* Define a fixed height for the logo for consistency */
+  height: 45px; /* Adjust this value as needed */
+  width: auto;
+  transition: opacity 0.2s;
+}
+
+.header-logo a:hover .app-logo-image {
+  opacity: 0.85; /* Subtle hover effect on the image */
+}
+
+/* --- REMOVED: .logo-initials styling is obsolete --- */
+
+
+/* =======================================
+* 3. NAVIGATION LINKS (CENTER)
+* ======================================= */
+.header-nav ul {
+  list-style: none;
+  display: flex;
+  gap: calc(4 * var(--spacing-unit)); /* Space between links */
+}
+
+.header-nav li {
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-regular);
+  padding: var(--spacing-unit) 0; 
+  transition: color 0.2s ease, border-bottom 0.2s ease;
+  border-bottom: 2px solid transparent; 
+}
+
+.nav-link:hover {
+  color: var(--color-accent-teal); 
+  border-bottom-color: var(--color-accent-teal); 
+}
+
+/* Active link indicator */
+.nav-link.active {
+  font-weight: var(--font-weight-medium);
+  border-bottom-color: var(--color-accent-teal);
+  color: var(--color-accent-teal);
+}
+
+/* =======================================
+* 4. HEADER ACTIONS (RIGHT)
+* ======================================= */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--spacing-unit)); /* Space between Login and Sign Up */
+}
+
+/* Login Link */
+.auth-link {
+  /* Inherits .nav-link styles, ensuring it looks like a clean text link */
+  padding: 0;
+}
+
+/* Sign Up Button (Prominent, uses Teal) */
+.signup-button {
+  background-color: var(--color-accent-teal);
+  color: var(--color-background-primary); 
+  border: 1px solid var(--color-accent-teal);
+  font-weight: var(--font-weight-medium);
+  /* Inherits padding from .btn-secondary in global.css */
+}
+
+.signup-button:hover {
+  background-color: #00A9AD; 
+  border-color: #00A9AD;
+}
+
+
+/* =======================================
+* 5. RESPONSIVENESS
+* ======================================= */
+@media (max-width: 900px) {
+  .header-nav {
+      display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-container {
+      padding: calc(1.5 * var(--spacing-unit)) calc(2 * var(--spacing-unit));
+  }
+  
+  /* Removed text logo styling that was here */
+}

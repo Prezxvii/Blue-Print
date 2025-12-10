@@ -1,0 +1,11 @@
+/* src/components/Home.css */
+
+/* This CSS ensures that content rendered after the Hero starts at a clean position */
+.home-sections-wrapper {
+  /*
+    The Hero component has negative margin-top to pull it up behind the fixed header.
+    This padding ensures the wrapper starts below the fixed header's height (80px),
+    and gives breathing room before the next content block begins.
+  */
+  padding-top: 40px; 
+}

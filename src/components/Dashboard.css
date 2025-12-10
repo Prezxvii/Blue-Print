@@ -1,0 +1,227 @@
+/* =======================================
+ * 0. LOADING & PLACEHOLDER STYLING
+ * ======================================= */
+ .loading-text,
+ .placeholder-text {
+   text-align: center;
+   font-size: 1.1rem;
+   margin: 30px 0;
+   color: var(--color-text-secondary);
+   font-weight: var(--font-weight-medium);
+ }
+ 
+ /* =======================================
+  * 1. PAGE LAYOUT
+  * ======================================= */
+ .dashboard-page {
+     padding: calc(6 * var(--spacing-unit)) 20px;
+     min-height: 85vh;
+ }
+ 
+ .dashboard-header {
+     margin-bottom: calc(6 * var(--spacing-unit));
+ }
+ 
+ .dashboard-title {
+     font-size: 2.2rem;
+     color: var(--color-text-primary);
+     margin-bottom: var(--spacing-unit);
+     font-weight: var(--font-weight-bold);
+ }
+ 
+ .dashboard-subtext {
+     color: var(--color-text-secondary);
+     font-size: 1.1rem;
+ }
+ 
+ /* =======================================
+  * 2. STATS SECTION (Grid Layout)
+  * ======================================= */
+ .dashboard-stats {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+     gap: calc(4 * var(--spacing-unit));
+     margin-bottom: calc(8 * var(--spacing-unit));
+ }
+ 
+ .stat-card {
+     background-color: var(--color-background-primary);
+     border-radius: var(--border-radius-medium);
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+     border: 1px solid var(--color-border-light);
+     padding: calc(4 * var(--spacing-unit));
+     transition: transform 0.2s, box-shadow 0.2s;
+ }
+ 
+ .stat-card:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+ }
+ 
+ .stat-card h3 {
+     font-size: 1rem;
+     color: var(--color-text-secondary);
+     margin-bottom: calc(2 * var(--spacing-unit));
+     text-transform: uppercase;
+     letter-spacing: 0.5px;
+     font-weight: var(--font-weight-medium);
+ }
+ 
+ .stat-value {
+     font-size: 2.5rem;
+     font-weight: var(--font-weight-bold);
+     color: var(--color-accent-teal);
+     line-height: 1;
+ }
+ 
+ .stat-card:nth-child(2) .stat-value {
+     font-size: 1.4rem;
+     font-weight: var(--font-weight-semibold);
+     color: var(--color-text-primary);
+     line-height: 1.4;
+ }
+ 
+ /* =======================================
+  * 3. MAIN CONTENT SECTION
+  * ======================================= */
+ .dashboard-content h2 {
+     font-size: 1.8rem;
+     color: var(--color-text-primary);
+     margin-bottom: calc(4 * var(--spacing-unit));
+     border-bottom: 2px solid var(--color-border-light);
+     padding-bottom: var(--spacing-unit);
+ }
+ 
+ /* =======================================
+  * 4. ROADMAP CARD LISTING
+  * ======================================= */
+ .dashboard-content .roadmap-list {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+   gap: calc(4 * var(--spacing-unit));
+ }
+ 
+ .roadmap-card {
+   background-color: var(--color-background-primary);
+   border-radius: var(--border-radius-medium);
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+   border: 1px solid var(--color-border-light);
+   padding: calc(4 * var(--spacing-unit));
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   transition: box-shadow 0.2s;
+ }
+ 
+ .roadmap-card:hover {
+   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+ }
+ 
+ .roadmap-card .card-header {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   margin-bottom: calc(3 * var(--spacing-unit));
+ }
+ 
+ .roadmap-card .card-title {
+   font-size: 1.25rem;
+   font-weight: var(--font-weight-semibold);
+   color: var(--color-text-primary);
+ }
+ 
+ .roadmap-card .card-details {
+   font-size: 0.95rem;
+   color: var(--color-text-secondary);
+   margin-bottom: calc(2 * var(--spacing-unit));
+ }
+ 
+ .status-chip {
+   font-size: 0.8rem;
+   padding: 4px 10px;
+   border-radius: 20px;
+   font-weight: var(--font-weight-medium);
+   text-transform: uppercase;
+   color: var(--color-text-light);
+ }
+ 
+ .status-chip.in-progress { background-color: #f0ad4e; }
+ 
+ /* Progress bar styling */
+ .progress-bar-container {
+   height: 8px;
+   background-color: var(--color-background-secondary-light);
+   border-radius: 4px;
+   overflow: hidden;
+   margin-bottom: calc(4 * var(--spacing-unit));
+ }
+ 
+ .progress-bar-fill {
+   height: 100%;
+   background-color: var(--color-accent-teal);
+   transition: width 0.4s ease-in-out;
+ }
+ 
+ .card-footer {
+   padding-top: calc(2 * var(--spacing-unit));
+   border-top: 1px solid var(--color-border-light);
+ }
+ 
+ .continue-btn {
+   display: inline-block;
+   color: var(--color-accent-teal);
+   text-decoration: none;
+   font-weight: var(--font-weight-medium);
+   transition: color 0.2s;
+   font-size: 0.95rem;
+ }
+ 
+ .continue-btn:hover {
+   color: #00A9AD;
+ }
+ 
+ /* =======================================
+  * 5. SKILLS SECTION
+  * ======================================= */
+ .dashboard-skills-section {
+   margin-bottom: calc(8 * var(--spacing-unit));
+ }
+ 
+ .skill-tags {
+   display: flex;
+   flex-wrap: wrap;
+   gap: calc(2 * var(--spacing-unit));
+   margin-top: calc(3 * var(--spacing-unit));
+ }
+ 
+ .skill-tag {
+   display: inline-block;
+   background-color: var(--color-background-secondary); 
+   border: 1px solid var(--color-border-medium);
+   color: var(--color-text-primary);
+   padding: 8px 15px;
+   border-radius: 20px;
+   font-size: 0.9rem;
+   font-weight: var(--font-weight-medium);
+   transition: background-color 0.2s;
+ }
+ 
+ .skill-tag:hover {
+   background-color: var(--color-accent-teal-light);
+   color: var(--color-text-light);
+ }
+ 
+ /* =======================================
+  * 6. ROADMAP CARD FOOTER PROJECT LINK
+  * ======================================= */
+ .roadmap-card .card-body {
+   padding-bottom: calc(4 * var(--spacing-unit));
+ }
+ 
+ .project-link-summary {
+   font-size: 0.95rem;
+   color: var(--color-text-primary);
+   margin-bottom: calc(3 * var(--spacing-unit));
+   font-weight: var(--font-weight-medium);
+ }
+ 
